@@ -1,0 +1,704 @@
+<!DOCTYPE HTML>
+<html lang="en" class="rust" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Testing Pitfalls - Soroban Cookbook</title>
+
+
+        <!-- Custom HTML head -->
+        
+        <meta name="description" content="A comprehensive guide to building smart contracts on Stellar with Soroban">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon.svg">
+        <link rel="shortcut icon" href="../favicon.png">
+        <link rel="stylesheet" href="../css/variables.css">
+        <link rel="stylesheet" href="../css/general.css">
+        <link rel="stylesheet" href="../css/chrome.css">
+        <link rel="stylesheet" href="../css/print.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../FontAwesome/css/font-awesome.css">
+        <link rel="stylesheet" href="../fonts/fonts.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" href="../highlight.css">
+        <link rel="stylesheet" href="../tomorrow-night.css">
+        <link rel="stylesheet" href="../ayu-highlight.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="../src/theme/language-selector.css">
+
+    </head>
+    <body class="sidebar-visible no-js">
+    <div id="body-container">
+        <!-- Provide site root to javascript -->
+        <script>
+            var path_to_root = "../";
+            var default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "navy" : "rust";
+        </script>
+
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                var theme = localStorage.getItem('mdbook-theme');
+                var sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            var theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            var html = document.querySelector('html');
+            html.classList.remove('rust')
+            html.classList.add(theme);
+            var body = document.querySelector('body');
+            body.classList.remove('no-js')
+            body.classList.add('js');
+        </script>
+
+        <input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            var body = document.querySelector('body');
+            var sidebar = null;
+            var sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+            }
+            sidebar_toggle.checked = sidebar === 'visible';
+            body.classList.remove('sidebar-visible');
+            body.classList.add("sidebar-" + sidebar);
+        </script>
+
+        <nav id="sidebar" class="sidebar" aria-label="Table of contents">
+            <div class="sidebar-scrollbox">
+                <ol class="chapter"><li class="chapter-item expanded affix "><a href="../index.html">Introduction</a></li><li class="chapter-item expanded affix "><li class="part-title">Getting Started</li><li class="chapter-item expanded "><a href="../guides/getting-started.html"><strong aria-hidden="true">1.</strong> Setup Environment</a></li><li class="chapter-item expanded "><a href="../guides/macos-setup.html"><strong aria-hidden="true">2.</strong> macOS Setup Guide</a></li><li class="chapter-item expanded affix "><li class="part-title">Community</li><li class="chapter-item expanded "><a href="../community-calls.html"><strong aria-hidden="true">3.</strong> Community Calls</a></li><li class="chapter-item expanded affix "><li class="part-title">Guides</li><li class="chapter-item expanded "><a href="../guides/testing.html"><strong aria-hidden="true">4.</strong> Testing Guide</a></li><li class="chapter-item expanded "><a href="../guides/mobile-testing.html"><strong aria-hidden="true">5.</strong> Mobile Testing Guide</a></li><li class="chapter-item expanded "><a href="../guides/local-simulation.html"><strong aria-hidden="true">6.</strong> Local Simulation</a></li><li class="chapter-item expanded "><a href="../guides/deployment.html"><strong aria-hidden="true">7.</strong> Deployment Guide</a></li><li class="chapter-item expanded "><a href="../docs/deployment-best-practices.html"><strong aria-hidden="true">8.</strong> Deployment Best Practices</a></li><li class="chapter-item expanded "><a href="../guides/ethereum-to-soroban.html"><strong aria-hidden="true">9.</strong> Ethereum to Soroban</a></li><li class="chapter-item expanded "><a href="../guides/solana-to-soroban.html"><strong aria-hidden="true">10.</strong> Solana to Soroban</a></li><li class="chapter-item expanded "><a href="../docs/project-templates.html"><strong aria-hidden="true">11.</strong> Project Templates</a></li><li class="chapter-item expanded "><a href="../guides/video-creation.html"><strong aria-hidden="true">12.</strong> Video Creation Tools</a></li><li class="chapter-item expanded "><a href="../guides/introduction-video.html"><strong aria-hidden="true">13.</strong> Introduction Video</a></li><li class="chapter-item expanded affix "><li class="part-title">Playground</li><li class="chapter-item expanded "><a href="../playground.html"><strong aria-hidden="true">14.</strong> Playground Infrastructure</a></li><li class="chapter-item expanded "><a href="../examples/playground-intermediate.html"><strong aria-hidden="true">15.</strong> Interactive Playground — Intermediate Examples</a></li><li class="chapter-item expanded "><a href="../guides/playground-tutorial-01-hello-world.html"><strong aria-hidden="true">16.</strong> Tutorial 1: Hello World</a></li><li class="chapter-item expanded "><a href="../guides/playground-tutorial-02-storage.html"><strong aria-hidden="true">17.</strong> Tutorial 2: Contract Storage</a></li><li class="chapter-item expanded "><a href="../guides/playground-tutorial-03-error-handling.html"><strong aria-hidden="true">18.</strong> Tutorial 3: Error Handling</a></li><li class="chapter-item expanded "><a href="../guides/playground-tutorial-04-authentication.html"><strong aria-hidden="true">19.</strong> Tutorial 4: Authentication</a></li><li class="chapter-item expanded "><a href="../guides/playground-tutorial-05-multi-contract.html"><strong aria-hidden="true">20.</strong> Tutorial 5: Multi-Contract Interactions</a></li><li class="chapter-item expanded affix "><li class="part-title">Examples</li><li class="chapter-item expanded "><a href="../examples-index.html"><strong aria-hidden="true">21.</strong> All Examples Index</a></li><li class="chapter-item expanded "><a href="../examples/basics/01-hello-world.html"><strong aria-hidden="true">22.</strong> 01 · Hello World (canonical intro)</a></li><li class="chapter-item expanded "><a href="../examples/basics.html"><strong aria-hidden="true">23.</strong> Overview & listing</a></li><li class="chapter-item expanded "><a href="../examples/playground.html"><strong aria-hidden="true">24.</strong> Interactive Playground</a></li><li class="chapter-item expanded "><a href="../examples/storage-patterns.html"><strong aria-hidden="true">25.</strong> Storage Patterns</a></li><li class="chapter-item expanded "><a href="../examples/error-handling.html"><strong aria-hidden="true">26.</strong> Error Handling</a></li><li class="chapter-item expanded "><a href="../examples/events.html"><strong aria-hidden="true">27.</strong> Events</a></li><li class="chapter-item expanded "><a href="../examples/intermediate.html"><strong aria-hidden="true">28.</strong> Multi-sig patterns</a></li><li class="chapter-item expanded "><a href="../examples/intermediate/multi-contract-testing.html"><strong aria-hidden="true">29.</strong> Multi-Contract Testing</a></li><li class="chapter-item expanded "><a href="../examples/ajo-factory.html"><strong aria-hidden="true">30.</strong> Ajo Factory</a></li><li class="chapter-item expanded "><a href="../examples/pause-unpause.html"><strong aria-hidden="true">31.</strong> Pause / Unpause</a></li><li class="chapter-item expanded "><a href="../examples/advanced.html"><strong aria-hidden="true">32.</strong> Multi-party auth</a></li><li class="chapter-item expanded "><a href="../examples/oracle-pattern.html"><strong aria-hidden="true">33.</strong> Oracle Pattern</a></li><li class="chapter-item expanded "><a href="../examples/off-chain-signatures.html"><strong aria-hidden="true">34.</strong> Off-chain Signatures</a></li><li class="chapter-item expanded "><a href="../examples/advanced/38-diamond-pattern.html"><strong aria-hidden="true">35.</strong> Diamond Pattern (canonical)</a></li><li class="chapter-item expanded "><a href="../examples/advanced/19-diamond-security.html"><strong aria-hidden="true">36.</strong> Diamond Security (security-focused)</a></li><li class="chapter-item expanded "><a href="../examples/advanced/18-diamond-facets.html"><strong aria-hidden="true">37.</strong> Diamond Facets (router orchestration)</a></li><li class="chapter-item expanded affix "><li class="part-title">Use Cases</li><li class="chapter-item expanded "><a href="../examples/defi.html"><strong aria-hidden="true">38.</strong> Overview</a></li><li class="chapter-item expanded "><a href="../examples/defi/01-simple-swap.html"><strong aria-hidden="true">39.</strong> 01 Â· Simple Swap</a></li><li class="chapter-item expanded "><a href="../examples/defi/02-constant-product-amm.html"><strong aria-hidden="true">40.</strong> 02 Â· Constant-Product AMM</a></li><li class="chapter-item expanded "><a href="../examples/defi/03-lending-pool.html"><strong aria-hidden="true">41.</strong> 03 Â· Lending Pool</a></li><li class="chapter-item expanded "><a href="../examples/defi/04-collateralized-lending.html"><strong aria-hidden="true">42.</strong> 04 Â· Collateralized Lending</a></li><li class="chapter-item expanded "><a href="../examples/defi/05-flash-loans.html"><strong aria-hidden="true">43.</strong> 05 Â· Flash Loans</a></li><li class="chapter-item expanded "><a href="../examples/defi/06-flash-loan-use-cases.html"><strong aria-hidden="true">44.</strong> 06 Â· Flash Loan Use Cases</a></li><li class="chapter-item expanded "><a href="../examples/defi/07-staking-pool.html"><strong aria-hidden="true">45.</strong> 07 Â· Staking Pool</a></li><li class="chapter-item expanded "><a href="../examples/defi/08-liquidity-mining.html"><strong aria-hidden="true">46.</strong> 08 Â· Liquidity Mining</a></li><li class="chapter-item expanded "><a href="../examples/defi/09-vault-strategies.html"><strong aria-hidden="true">47.</strong> 09 Â· Vault Strategies</a></li><li class="chapter-item expanded "><a href="../examples/defi/10-swap-liquidity.html"><strong aria-hidden="true">48.</strong> 10 Â· Swap Liquidity</a></li><li class="chapter-item expanded "><a href="../examples/defi/11-amm-price-oracle.html"><strong aria-hidden="true">49.</strong> 11 Â· AMM Price Oracle</a></li><li class="chapter-item expanded "><a href="../examples/defi/12-farming-pool.html"><strong aria-hidden="true">50.</strong> 12 Â· Farming Pool</a></li><li class="chapter-item expanded "><a href="../examples/defi/13-amm-router.html"><strong aria-hidden="true">51.</strong> 13 Â· AMM Router</a></li><li class="chapter-item expanded "><a href="../examples/nfts.html"><strong aria-hidden="true">52.</strong> Overview & Patterns</a></li><li class="chapter-item expanded "><a href="../examples/nfts/01-basic-nft.html"><strong aria-hidden="true">53.</strong> 01 Â· Basic NFT</a></li><li class="chapter-item expanded "><a href="../examples/nfts/02-nft-metadata.html"><strong aria-hidden="true">54.</strong> 02 Â· NFT Metadata</a></li><li class="chapter-item expanded "><a href="../examples/nfts/03-nft-metadata-standards.html"><strong aria-hidden="true">55.</strong> 03 Â· NFT Metadata Standards</a></li><li class="chapter-item expanded "><a href="../examples/nfts/04-nft-marketplace.html"><strong aria-hidden="true">56.</strong> 04 Â· NFT Marketplace</a></li><li class="chapter-item expanded "><a href="../docs/nft-patterns.html"><strong aria-hidden="true">57.</strong> NFT Patterns Reference</a></li><li class="chapter-item expanded "><a href="../docs/nft-best-practices.html"><strong aria-hidden="true">58.</strong> NFT Best Practices</a></li><li class="chapter-item expanded "><a href="../docs/nft-development-video.html"><strong aria-hidden="true">59.</strong> NFT Development Video Walkthrough</a></li><li class="chapter-item expanded "><a href="../examples/governance.html"><strong aria-hidden="true">60.</strong> Overview</a></li><li class="chapter-item expanded "><a href="../docs/governance-patterns.html"><strong aria-hidden="true">61.</strong> Governance Patterns Guide</a></li><li class="chapter-item expanded "><a href="../docs/governance-security-checklist.html"><strong aria-hidden="true">62.</strong> Governance Security Checklist</a></li><li class="chapter-item expanded "><a href="../docs/governance-best-practices.html"><strong aria-hidden="true">63.</strong> Governance Best Practices</a></li><li class="chapter-item expanded "><a href="../examples/governance/01-simple-voting.html"><strong aria-hidden="true">64.</strong> 01 · Simple Voting</a></li><li class="chapter-item expanded "><a href="../examples/governance/02-token-voting.html"><strong aria-hidden="true">65.</strong> 02 · Token Voting</a></li><li class="chapter-item expanded "><a href="../examples/governance/03-voting-time-constraints.html"><strong aria-hidden="true">66.</strong> 03 · Voting Time Constraints</a></li><li class="chapter-item expanded "><a href="../examples/governance/04-proposal-lifecycle.html"><strong aria-hidden="true">67.</strong> 04 · Proposal Lifecycle</a></li><li class="chapter-item expanded "><a href="../examples/governance/05-proposal-validation.html"><strong aria-hidden="true">68.</strong> 05 · Proposal Validation</a></li><li class="chapter-item expanded "><a href="../examples/governance/06-vote-delegation.html"><strong aria-hidden="true">69.</strong> 06 · Vote Delegation</a></li><li class="chapter-item expanded "><a href="../examples/governance/07-delegation.html"><strong aria-hidden="true">70.</strong> 07 · Enhanced Delegation</a></li><li class="chapter-item expanded "><a href="../examples/governance/08-delegation-marketplace.html"><strong aria-hidden="true">71.</strong> 08 · Delegation Marketplace</a></li><li class="chapter-item expanded "><a href="../examples/governance/09-timelock-governance.html"><strong aria-hidden="true">72.</strong> 09 · Timelock Governance</a></li><li class="chapter-item expanded "><a href="../examples/governance/10-dao-treasury.html"><strong aria-hidden="true">73.</strong> 10 · DAO Treasury</a></li><li class="chapter-item expanded "><a href="../examples/governance/11-automatic-snapshot-triggers.html"><strong aria-hidden="true">74.</strong> 11 · Automatic Snapshot Triggers</a></li><li class="chapter-item expanded "><a href="../examples/tokens.html"><strong aria-hidden="true">75.</strong> Overview</a></li><li class="chapter-item expanded "><a href="../docs/token-security-checklist.html"><strong aria-hidden="true">76.</strong> Token Security Checklist</a></li><li class="chapter-item expanded "><a href="../examples/tokens/01-sep41-token.html"><strong aria-hidden="true">77.</strong> 01 Â· SEP-41 Token</a></li><li class="chapter-item expanded "><a href="../examples/tokens/02-sep41-extensions.html"><strong aria-hidden="true">78.</strong> 02 Â· SEP-41 Extensions</a></li><li class="chapter-item expanded "><a href="../examples/tokens/03-optimized-operations.html"><strong aria-hidden="true">79.</strong> 03 Â· Optimized Operations</a></li><li class="chapter-item expanded "><a href="../examples/tokens/04-mint-burn.html"><strong aria-hidden="true">80.</strong> 04 Â· Mint / Burn</a></li><li class="chapter-item expanded "><a href="../examples/tokens/05-allowance-pattern.html"><strong aria-hidden="true">81.</strong> 05 Â· Allowance Pattern</a></li><li class="chapter-item expanded "><a href="../examples/tokens/06-token-wrapper.html"><strong aria-hidden="true">82.</strong> 06 Â· Token Wrapper</a></li><li class="chapter-item expanded "><a href="../examples/tokens/07-token-metadata.html"><strong aria-hidden="true">83.</strong> 07 Â· Token Metadata</a></li><li class="chapter-item expanded "><a href="../examples/tokens/08-multi-token-balance-manager.html"><strong aria-hidden="true">84.</strong> 08 Â· Multi-Token Balance Manager</a></li><li class="chapter-item expanded "><a href="../examples/tokens/09-optimized-token-ops.html"><strong aria-hidden="true">85.</strong> 09 Â· Optimized Token Ops</a></li><li class="chapter-item expanded "><a href="../examples/tokens/11-authorized-token.html"><strong aria-hidden="true">86.</strong> 11 · Authorized Token</a></li><li class="chapter-item expanded affix "><li class="part-title">Analytics</li><li class="chapter-item expanded "><a href="../docs/documentation-analytics.html"><strong aria-hidden="true">87.</strong> Documentation Analytics</a></li><li class="chapter-item expanded affix "><li class="part-title">API Reference</li><li class="chapter-item expanded "><a href="../docs/code-examples.html"><strong aria-hidden="true">88.</strong> Code Examples</a></li><li class="chapter-item expanded "><a href="../docs/quick-reference.html"><strong aria-hidden="true">89.</strong> Quick Reference</a></li><li class="chapter-item expanded "><a href="../docs/best-practices.html"><strong aria-hidden="true">90.</strong> Best Practices</a></li><li class="chapter-item expanded "><a href="../docs/review-checklist.html"><strong aria-hidden="true">91.</strong> Code Review Checklist</a></li><li class="chapter-item expanded "><a href="../docs/testing-best-practices.html"><strong aria-hidden="true">92.</strong> Testing Best Practices</a></li><li class="chapter-item expanded "><a href="../docs/testing-pitfalls.html" class="active"><strong aria-hidden="true">93.</strong> Testing Pitfalls</a></li><li class="chapter-item expanded "><a href="../docs/documentation-platform-evaluation.html"><strong aria-hidden="true">94.</strong> Documentation Platform Evaluation</a></li><li class="chapter-item expanded "><a href="../docs/defi-best-practices.html"><strong aria-hidden="true">95.</strong> DeFi Best Practices</a></li><li class="chapter-item expanded "><a href="../docs/defi-security-checklist.html"><strong aria-hidden="true">96.</strong> DeFi Security Checklist</a></li><li class="chapter-item expanded "><a href="../docs/security-pitfalls.html"><strong aria-hidden="true">97.</strong> Security Pitfalls</a></li><li class="chapter-item expanded "><a href="../docs/storage-pitfalls.html"><strong aria-hidden="true">98.</strong> Storage Pitfalls</a></li><li class="chapter-item expanded "><a href="../docs/ecosystem-partnerships.html"><strong aria-hidden="true">99.</strong> Ecosystem Partnerships</a></li><li class="chapter-item expanded "><a href="../docs/featured-projects.html"><strong aria-hidden="true">100.</strong> Featured Projects</a></li><li class="chapter-item expanded "><a href="../docs/common-pitfalls.html"><strong aria-hidden="true">101.</strong> Common Pitfalls</a></li><li class="chapter-item expanded "><a href="../docs/style-guide.html"><strong aria-hidden="true">102.</strong> Style Guide</a></li><li class="chapter-item expanded "><a href="../docs/benchmarks.html"><strong aria-hidden="true">103.</strong> Performance Benchmarks</a></li><li class="chapter-item expanded "><a href="../docs/glossary.html"><strong aria-hidden="true">104.</strong> Glossary</a></li><li class="chapter-item expanded "><a href="../docs/translation-infrastructure.html"><strong aria-hidden="true">105.</strong> Translation Infrastructure</a></li><li class="chapter-item expanded "><a href="../docs/translation-workflow.html"><strong aria-hidden="true">106.</strong> Translation Workflow</a></li><li class="chapter-item expanded "><a href="../docs/common-patterns.html"><strong aria-hidden="true">107.</strong> Common Patterns</a></li><li class="chapter-item expanded "><a href="../docs/cross-contract-patterns.html"><strong aria-hidden="true">108.</strong> Factory, Proxy, and Registry Patterns</a></li><li class="chapter-item expanded "><a href="../docs/troubleshooting.html"><strong aria-hidden="true">109.</strong> Troubleshooting</a></li><li class="chapter-item expanded "><a href="../docs/token-development-video.html"><strong aria-hidden="true">110.</strong> Token Development Walkthrough</a></li><li class="chapter-item expanded "><a href="../docs/defi-development-video.html"><strong aria-hidden="true">111.</strong> DeFi Development Walkthrough</a></li><li class="chapter-item expanded "><a href="../docs/wallet-ecosystem.html"><strong aria-hidden="true">112.</strong> Wallet Ecosystem Survey</a></li><li class="chapter-item expanded "><a href="../docs/wallet-integration.html"><strong aria-hidden="true">113.</strong> Wallet Integration Guide</a></li><li class="chapter-item expanded "><a href="../docs/security-best-practices.html"><strong aria-hidden="true">114.</strong> Security Best Practices</a></li><li class="chapter-item expanded "><a href="../docs/search.html"><strong aria-hidden="true">115.</strong> Site Search</a></li><li class="chapter-item expanded affix "><li class="part-title">Languages</li><li class="chapter-item expanded "><a href="../language-support.html"><strong aria-hidden="true">116.</strong> Language Support</a></li><li class="chapter-item expanded affix "><li class="part-title">Community</li><li class="chapter-item expanded "><a href="../community-guidelines.html"><strong aria-hidden="true">117.</strong> Community Guidelines</a></li><li class="chapter-item expanded "><a href="../docs/quality-dashboard.html"><strong aria-hidden="true">118.</strong> Quality Dashboard</a></li><li class="chapter-item expanded "><a href="../CONTRIBUTING.html"><strong aria-hidden="true">119.</strong> How to Contribute</a></li><li class="chapter-item expanded "><a href="../CODE_OF_CONDUCT.html"><strong aria-hidden="true">120.</strong> Code of Conduct</a></li><li class="chapter-item expanded "><a href="../governance/index.html"><strong aria-hidden="true">121.</strong> Governance</a></li><li><ol class="section"><li class="chapter-item expanded "><a href="../governance/monthly-call-agenda-template.html"><strong aria-hidden="true">121.1.</strong> Agenda Template</a></li><li class="chapter-item expanded "><a href="../governance/monthly-call-format-guidelines.html"><strong aria-hidden="true">121.2.</strong> Format Guidelines</a></li><li class="chapter-item expanded "><a href="../governance/monthly-call-moderation-guide.html"><strong aria-hidden="true">121.3.</strong> Moderation Guide</a></li><li class="chapter-item expanded "><a href="../governance/monthly-call-qa-process.html"><strong aria-hidden="true">121.4.</strong> Q&A Process</a></li><li class="chapter-item expanded "><a href="../governance/monthly-call-followup-process.html"><strong aria-hidden="true">121.5.</strong> Follow-up Process</a></li><li class="chapter-item expanded "><a href="../governance/notes/index.html"><strong aria-hidden="true">121.6.</strong> Community Call Archive</a></li><li><ol class="section"><li class="chapter-item expanded "><a href="../governance/notes/TEMPLATE.html"><strong aria-hidden="true">121.6.1.</strong> Call Notes Template</a></li></ol></li></ol></li><li class="chapter-item expanded "><li class="part-title">ä¸­æ–‡æ–‡æ¡£</li><li class="chapter-item expanded "><a href="../zh/index.html"><strong aria-hidden="true">122.</strong> ç®€ä»‹</a></li><li class="chapter-item expanded "><a href="../zh/SUMMARY.html"><strong aria-hidden="true">123.</strong> ç›®å½•</a></li><li class="chapter-item expanded affix "><li class="part-title">Architecture Decisions</li><li class="chapter-item expanded "><a href="../adr/index.html"><strong aria-hidden="true">124.</strong> ADR Index</a></li><li><ol class="section"><li class="chapter-item expanded "><a href="../adr/001-record-architecture-decisions.html"><strong aria-hidden="true">124.1.</strong> ADR-001: Record Architecture Decisions</a></li><li class="chapter-item expanded "><a href="../adr/002-workspace-structure.html"><strong aria-hidden="true">124.2.</strong> ADR-002: Workspace Structure</a></li><li class="chapter-item expanded "><a href="../adr/003-testing-approach.html"><strong aria-hidden="true">124.3.</strong> ADR-003: Testing Approach</a></li><li class="chapter-item expanded "><a href="../adr/004-ci-cd.html"><strong aria-hidden="true">124.4.</strong> ADR-004: CI/CD</a></li><li class="chapter-item expanded "><a href="../adr/005-documentation-publishing.html"><strong aria-hidden="true">124.5.</strong> ADR-005: Documentation Publishing</a></li><li class="chapter-item expanded "><a href="../adr/002-rust-version.html"><strong aria-hidden="true">124.6.</strong> ADR-002: Rust Version</a></li><li class="chapter-item expanded "><a href="../adr/003-soroban-sdk-version.html"><strong aria-hidden="true">124.7.</strong> ADR-003: Soroban SDK Version</a></li><li class="chapter-item expanded "><a href="../adr/004-testing-framework.html"><strong aria-hidden="true">124.8.</strong> ADR-004: Testing Framework</a></li><li class="chapter-item expanded "><a href="../adr/005-documentation-platform.html"><strong aria-hidden="true">124.9.</strong> ADR-005: Documentation Platform</a></li><li class="chapter-item expanded "><a href="../adr/002-select-storage-tier.html"><strong aria-hidden="true">124.10.</strong> ADR-002: Select Storage Tier by Lifetime</a></li><li class="chapter-item expanded "><a href="../adr/003-stable-storage-keys-and-ttl.html"><strong aria-hidden="true">124.11.</strong> ADR-003: Stable Storage Keys and TTL</a></li><li class="chapter-item expanded "><a href="../adr/004-authenticate-before-state-changes.html"><strong aria-hidden="true">124.12.</strong> ADR-004: Authenticate Before State Changes</a></li><li class="chapter-item expanded "><a href="../adr/005-use-least-privilege-access-control.html"><strong aria-hidden="true">124.13.</strong> ADR-005: Least-Privilege Access Control</a></li><li class="chapter-item expanded "><a href="../adr/006-guard-contract-upgrades.html"><strong aria-hidden="true">124.14.</strong> ADR-006: Guard Contract Code Upgrades</a></li><li class="chapter-item expanded "><a href="../adr/007-version-state-migrations.html"><strong aria-hidden="true">124.15.</strong> ADR-007: Versioned State Migrations</a></li><li class="chapter-item expanded "><a href="../adr/008-mdbook-documentation-platform.html"><strong aria-hidden="true">124.16.</strong> ADR-008: Use mdBook for Documentation</a></li><li class="chapter-item expanded "><a href="../adr/009-workspace-structure-and-ci-exclusion.html"><strong aria-hidden="true">124.17.</strong> ADR-009: Workspace Structure and CI Exclusion</a></li><li class="chapter-item expanded "><a href="../adr/010-sdk-version-migration-strategy.html"><strong aria-hidden="true">124.18.</strong> ADR-010: SDK Version Migration Strategy</a></li><li class="chapter-item expanded "><a href="../adr/011-code-coverage-toolchain.html"><strong aria-hidden="true">124.19.</strong> ADR-011: Code Coverage Toolchain</a></li><li class="chapter-item expanded "><a href="../adr/012-example-naming-convention.html"><strong aria-hidden="true">124.20.</strong> ADR-012: Example Naming Convention</a></li><li class="chapter-item expanded "><a href="../adr/template.html"><strong aria-hidden="true">124.21.</strong> ADR Template</a></li></ol></li></ol>
+            </div>
+            <div id="sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <!-- Track and set sidebar scroll position -->
+        <script>
+            var sidebarScrollbox = document.querySelector('#sidebar .sidebar-scrollbox');
+            sidebarScrollbox.addEventListener('click', function(e) {
+                if (e.target.tagName === 'A') {
+                    sessionStorage.setItem('sidebar-scroll', sidebarScrollbox.scrollTop);
+                }
+            }, { passive: true });
+            var sidebarScrollTop = sessionStorage.getItem('sidebar-scroll');
+            sessionStorage.removeItem('sidebar-scroll');
+            if (sidebarScrollTop) {
+                // preserve sidebar scroll position when navigating via links within sidebar
+                sidebarScrollbox.scrollTop = sidebarScrollTop;
+            } else {
+                // scroll sidebar to current active section when navigating via "next/previous chapter" buttons
+                var activeSection = document.querySelector('#sidebar .active');
+                if (activeSection) {
+                    activeSection.scrollIntoView({ block: 'center' });
+                }
+            }
+        </script>
+
+        <div id="page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                                <div id="menu-bar-hover-placeholder"></div>
+                <div id="menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
+                            <i class="fa fa-bars"></i>
+                        </label>
+                        <button id="theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-list">
+                            <i class="fa fa-paint-brush"></i>
+                        </button>
+                        <ul id="theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="ayu">Ayu</button></li>
+                        </ul>
+                        <button id="search-toggle" class="icon-button" type="button" title="Search. (Shortkey: s)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="S" aria-controls="searchbar">
+                            <i class="fa fa-search"></i>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">Soroban Cookbook</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <i id="print-button" class="fa fa-print"></i>
+                        </a>
+                        <a href="https://github.com/Soroban-Cookbook/Soroban-Cookbook" title="Git repository" aria-label="Git repository">
+                            <i id="git-repository-button" class="fa fa-github"></i>
+                        </a>
+                        <a href="https://github.com/Soroban-Cookbook/Soroban-Cookbook/edit/main/book/src/docs/testing-pitfalls.md" title="Suggest an edit" aria-label="Suggest an edit">
+                            <i id="git-edit-button" class="fa fa-edit"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="search-wrapper" class="hidden">
+                    <form id="searchbar-outer" class="searchbar-outer">
+                        <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                    </form>
+                    <div id="searchresults-outer" class="searchresults-outer hidden">
+                        <div id="searchresults-header" class="searchresults-header"></div>
+                        <ul id="searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="content" class="content">
+                    <main>
+                        <h1 id="testing-pitfalls"><a class="header" href="#testing-pitfalls">Testing Pitfalls</a></h1>
+<p>Common testing mistakes in Soroban smart contract development and how to avoid them.</p>
+<hr />
+<h2 id="table-of-contents"><a class="header" href="#table-of-contents">Table of Contents</a></h2>
+<ol>
+<li><a href="#1-insufficient-test-coverage">Insufficient Test Coverage</a></li>
+<li><a href="#2-missing-edge-cases">Missing Edge Cases</a></li>
+<li><a href="#3-flaky-tests">Flaky Tests</a></li>
+<li><a href="#4-poor-test-organization">Poor Test Organization</a></li>
+<li><a href="#5-missing-integration-tests">Missing Integration Tests</a></li>
+<li><a href="#6-best-practices">Best Practices</a></li>
+</ol>
+<hr />
+<h2 id="1-insufficient-test-coverage"><a class="header" href="#1-insufficient-test-coverage">1. Insufficient Test Coverage</a></h2>
+<h3 id="problem"><a class="header" href="#problem">Problem</a></h3>
+<p>Tests only cover happy paths, leaving critical error conditions and edge cases untested.</p>
+<h3 id="examples"><a class="header" href="#examples">Examples</a></h3>
+<ul>
+<li>Testing only successful transfers, not insufficient balance cases</li>
+<li>Testing only valid inputs, not boundary values or invalid types</li>
+<li>Testing only authorized calls, not unauthorized access attempts</li>
+</ul>
+<h3 id="solution"><a class="header" href="#solution">Solution</a></h3>
+<pre><pre class="playground"><code class="language-rust edition2021"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span>// BAD: Only testing happy path
+#[test]
+fn test_transfer() {
+    let env = create_test_env();
+    env.mock_all_auths();
+    
+    let (token, alice, bob) = setup_token(&amp;env);
+    token.transfer(&amp;alice, &amp;bob, &amp;100);
+    
+    assert_eq!(token.balance(&amp;alice), 900);
+    assert_eq!(token.balance(&amp;bob), 100);
+}
+
+// GOOD: Testing multiple scenarios
+#[test]
+fn test_transfer_happy_path() { /* ... */ }
+
+#[test]
+#[should_panic(expected = "Error(Contract, #3)")] // InsufficientBalance error
+fn test_transfer_insufficient_balance() {
+    let env = create_test_env();
+    env.mock_all_auths();
+    
+    let (token, alice, bob) = setup_token(&amp;env);
+    // Try to transfer more than balance
+    token.transfer(&amp;alice, &amp;bob, &amp;1000);
+}
+
+#[test]
+#[should_panic(expected = "Error(Contract, #2)")] // Unauthorized error  
+fn test_transfer_unauthorized() {
+    let env = create_test_env();
+    // DON'T mock auths - test that unauthorized calls fail
+    let (token, alice, bob) = setup_token(&amp;env);
+    token.transfer(&amp;alice, &amp;bob, &amp;100);
+}
+<span class="boring">}</span></code></pre></pre>
+<h3 id="checklist"><a class="header" href="#checklist">Checklist</a></h3>
+<ul>
+<li><input disabled="" type="checkbox"/>
+Test every error variant in your <code>#[contracterror]</code> enum</li>
+<li><input disabled="" type="checkbox"/>
+Test boundary values (0, 1, max values)</li>
+<li><input disabled="" type="checkbox"/>
+Test invalid input types and values</li>
+<li><input disabled="" type="checkbox"/>
+Test both authorized and unauthorized access</li>
+<li><input disabled="" type="checkbox"/>
+Use <code>cargo tarpaulin</code> to measure coverage (aim for &gt;90%)</li>
+</ul>
+<hr />
+<h2 id="2-missing-edge-cases"><a class="header" href="#2-missing-edge-cases">2. Missing Edge Cases</a></h2>
+<h3 id="problem-1"><a class="header" href="#problem-1">Problem</a></h3>
+<p>Tests don't cover edge cases that can lead to security vulnerabilities or incorrect behavior.</p>
+<h3 id="common-missing-edge-cases"><a class="header" href="#common-missing-edge-cases">Common Missing Edge Cases</a></h3>
+<ol>
+<li><strong>Integer overflow/underflow</strong>: Operations near <code>i128::MAX</code> or <code>i128::MIN</code></li>
+<li><strong>Zero values</strong>: Transfers of 0, division by 0</li>
+<li><strong>Duplicate operations</strong>: Same operation called twice</li>
+<li><strong>Concurrent access</strong>: Multiple users interacting simultaneously</li>
+<li><strong>State exhaustion</strong>: Storage limits, TTL expiration</li>
+</ol>
+<h3 id="solution-1"><a class="header" href="#solution-1">Solution</a></h3>
+<pre><pre class="playground"><code class="language-rust edition2021"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span>// Test integer overflow
+#[test]
+#[should_panic(expected = "Error(Contract, #5)")] // ArithmeticOverflow
+fn test_transfer_overflow() {
+    let env = create_test_env();
+    env.mock_all_auths();
+    
+    let (token, alice, bob) = setup_token(&amp;env);
+    // Transfer amount that would cause overflow when added to bob's balance
+    token.mint(&amp;bob, &amp;i128::MAX);
+    token.transfer(&amp;alice, &amp;bob, &amp;1);
+}
+
+// Test zero amount
+#[test]
+fn test_transfer_zero_amount() {
+    let env = create_test_env();
+    env.mock_all_auths();
+    
+    let (token, alice, bob) = setup_token(&amp;env);
+    // Should either succeed or fail with specific error, not panic unexpectedly
+    token.transfer(&amp;alice, &amp;bob, &amp;0);
+}
+
+// Test duplicate operations
+#[test]
+fn test_double_spend_prevention() {
+    let env = create_test_env();
+    env.mock_all_auths();
+    
+    let (token, alice, bob) = setup_token(&amp;env);
+    
+    // First transfer should succeed
+    token.transfer(&amp;alice, &amp;bob, &amp;100);
+    
+    // Second identical transfer should fail if balance is now insufficient
+    // or succeed with reduced amount depending on logic
+    let alice_balance = token.balance(&amp;alice);
+    if alice_balance &gt;= 100 {
+        token.transfer(&amp;alice, &amp;bob, &amp;100);
+    } else {
+        // Should fail with insufficient balance
+    }
+}
+<span class="boring">}</span></code></pre></pre>
+<h3 id="checklist-1"><a class="header" href="#checklist-1">Checklist</a></h3>
+<ul>
+<li><input disabled="" type="checkbox"/>
+Test maximum and minimum integer values</li>
+<li><input disabled="" type="checkbox"/>
+Test zero values and empty collections</li>
+<li><input disabled="" type="checkbox"/>
+Test duplicate/sequential operations</li>
+<li><input disabled="" type="checkbox"/>
+Test TTL expiration and storage limits</li>
+<li><input disabled="" type="checkbox"/>
+Test concurrent interactions (simulated with multiple addresses)</li>
+</ul>
+<hr />
+<h2 id="3-flaky-tests"><a class="header" href="#3-flaky-tests">3. Flaky Tests</a></h2>
+<h3 id="problem-2"><a class="header" href="#problem-2">Problem</a></h3>
+<p>Tests that pass sometimes and fail other times, usually due to non-deterministic behavior.</p>
+<h3 id="common-causes"><a class="header" href="#common-causes">Common Causes</a></h3>
+<ol>
+<li><strong>Timestamp dependence</strong>: Tests that rely on <code>env.ledger().timestamp()</code></li>
+<li><strong>Random values</strong>: Tests using random data without fixed seeds</li>
+<li><strong>State leakage</strong>: Tests that don't clean up between runs</li>
+<li><strong>Order dependence</strong>: Tests that depend on execution order</li>
+</ol>
+<h3 id="solution-2"><a class="header" href="#solution-2">Solution</a></h3>
+<pre><pre class="playground"><code class="language-rust edition2021"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span>// BAD: Flaky due to timestamp
+#[test]
+fn test_time_sensitive_operation() {
+    let env = Env::default();
+    env.set_default_info();
+    // Ledger timestamp is 0 by default, but could change
+    let current_time = env.ledger().timestamp();
+    // ... test logic that depends on timestamp
+}
+
+// GOOD: Fixed timestamp
+#[test]
+fn test_time_sensitive_operation() {
+    let env = create_test_env();
+    env.ledger().with_mut(|li| {
+        li.timestamp = 1234567890; // Fixed timestamp
+        li.sequence_number = 100; // Fixed sequence
+        li.protocol_version = 23; // Fixed protocol version
+    });
+    
+    // Now test is deterministic
+    let contract = deploy_contract(&amp;env);
+    contract.time_sensitive_function();
+}
+
+// BAD: State leakage between tests
+#[test]
+fn test_user_balance() {
+    let env = Env::default(); // Fresh env each test
+    // But contract registration persists in some cases
+}
+
+// GOOD: Fresh environment per test
+fn create_test_env() -&gt; Env {
+    let env = Env::default();
+    env.set_default_info();
+    env.ledger().with_mut(|li| {
+        li.protocol_version = 23;
+        li.timestamp = 1234567890;
+        li.sequence_number = 100;
+    });
+    env
+}
+<span class="boring">}</span></code></pre></pre>
+<h3 id="checklist-2"><a class="header" href="#checklist-2">Checklist</a></h3>
+<ul>
+<li><input disabled="" type="checkbox"/>
+Use fixed ledger timestamps and sequence numbers</li>
+<li><input disabled="" type="checkbox"/>
+Use fixed random seeds if randomness is needed</li>
+<li><input disabled="" type="checkbox"/>
+Create fresh <code>Env</code> for each test</li>
+<li><input disabled="" type="checkbox"/>
+Tests are independent and order-independent</li>
+<li><input disabled="" type="checkbox"/>
+No reliance on external state or network</li>
+</ul>
+<hr />
+<h2 id="4-poor-test-organization"><a class="header" href="#4-poor-test-organization">4. Poor Test Organization</a></h2>
+<h3 id="problem-3"><a class="header" href="#problem-3">Problem</a></h3>
+<p>Tests are disorganized, making them hard to maintain and understand.</p>
+<h3 id="symptoms"><a class="header" href="#symptoms">Symptoms</a></h3>
+<ul>
+<li>Giant test functions testing multiple scenarios</li>
+<li>No clear separation of setup, execution, verification</li>
+<li>Duplicated setup code</li>
+<li>Missing descriptive test names</li>
+</ul>
+<h3 id="solution-3"><a class="header" href="#solution-3">Solution</a></h3>
+<pre><pre class="playground"><code class="language-rust edition2021"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span>// BAD: Monolithic test
+#[test]
+fn test_token() {
+    // Setup
+    let env = Env::default();
+    env.mock_all_auths();
+    let admin = Address::generate(&amp;env);
+    let alice = Address::generate(&amp;env);
+    let bob = Address::generate(&amp;env);
+    
+    // Deploy token
+    let token_id = env.register_stellar_asset_contract(admin.clone());
+    let token = token::Client::new(&amp;env, &amp;token_id);
+    
+    // Test mint
+    token.mint(&amp;alice, &amp;1000);
+    assert_eq!(token.balance(&amp;alice), 1000);
+    
+    // Test transfer
+    token.transfer(&amp;alice, &amp;bob, &amp;100);
+    assert_eq!(token.balance(&amp;alice), 900);
+    assert_eq!(token.balance(&amp;bob), 100);
+    
+    // Test burn
+    token.burn(&amp;alice, &amp;50);
+    assert_eq!(token.balance(&amp;alice), 850);
+    
+    // Too many assertions in one test!
+}
+
+// GOOD: Organized tests with helper functions
+mod token_tests {
+    use super::*;
+    
+    fn setup_token(env: &amp;Env) -&gt; (Address, token::Client, Address, Address) {
+        let admin = Address::generate(env);
+        let alice = Address::generate(env);
+        let bob = Address::generate(env);
+        
+        let token_id = env.register_stellar_asset_contract(admin.clone());
+        let token = token::Client::new(env, &amp;token_id);
+        
+        (token_id, token, alice, bob)
+    }
+    
+    #[test]
+    fn test_mint_tokens() {
+        let env = create_test_env();
+        env.mock_all_auths();
+        
+        let (_, token, alice, _) = setup_token(&amp;env);
+        token.mint(&amp;alice, &amp;1000);
+        
+        assert_eq!(token.balance(&amp;alice), 1000);
+    }
+    
+    #[test]
+    fn test_transfer_tokens() {
+        let env = create_test_env();
+        env.mock_all_auths();
+        
+        let (_, token, alice, bob) = setup_token(&amp;env);
+        token.mint(&amp;alice, &amp;1000);
+        token.transfer(&amp;alice, &amp;bob, &amp;100);
+        
+        assert_eq!(token.balance(&amp;alice), 900);
+        assert_eq!(token.balance(&amp;bob), 100);
+    }
+    
+    #[test]
+    fn test_burn_tokens() {
+        let env = create_test_env();
+        env.mock_all_auths();
+        
+        let (_, token, alice, _) = setup_token(&amp;env);
+        token.mint(&amp;alice, &amp;1000);
+        token.burn(&amp;alice, &amp;50);
+        
+        assert_eq!(token.balance(&amp;alice), 950);
+    }
+}
+<span class="boring">}</span></code></pre></pre>
+<h3 id="checklist-3"><a class="header" href="#checklist-3">Checklist</a></h3>
+<ul>
+<li><input disabled="" type="checkbox"/>
+One test per scenario (not per function)</li>
+<li><input disabled="" type="checkbox"/>
+Descriptive test names that indicate what's being tested</li>
+<li><input disabled="" type="checkbox"/>
+Helper functions for common setup</li>
+<li><input disabled="" type="checkbox"/>
+Clear Arrange-Act-Assert structure</li>
+<li><input disabled="" type="checkbox"/>
+Tests are in logical modules/groups</li>
+</ul>
+<hr />
+<h2 id="5-missing-integration-tests"><a class="header" href="#5-missing-integration-tests">5. Missing Integration Tests</a></h2>
+<h3 id="problem-4"><a class="header" href="#problem-4">Problem</a></h3>
+<p>Only unit tests exist, missing tests for cross-contract interactions and end-to-end workflows.</p>
+<h3 id="impact"><a class="header" href="#impact">Impact</a></h3>
+<ul>
+<li>Undetected integration issues</li>
+<li>Missing authorization chain testing</li>
+<li>Unverified event emission across contracts</li>
+<li>Untested upgrade paths</li>
+</ul>
+<h3 id="solution-4"><a class="header" href="#solution-4">Solution</a></h3>
+<pre><pre class="playground"><code class="language-rust edition2021"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span>// GOOD: Integration test example
+#[test]
+fn test_defi_lending_workflow() {
+    let env = create_test_env();
+    env.mock_all_auths();
+    
+    // 1. Setup tokens
+    let usdc = setup_token(&amp;env, "USDC");
+    let eth = setup_token(&amp;env, "ETH");
+    
+    // 2. Deploy lending pool
+    let lending_pool = deploy_lending_pool(&amp;env, &amp;usdc, &amp;eth);
+    
+    // 3. User deposits collateral
+    eth.mint(&amp;alice, &amp;10_000); // 10 ETH
+    eth.approve(&amp;alice, &amp;lending_pool.address(), &amp;10_000, &amp;1000);
+    lending_pool.deposit_collateral(&amp;alice, &amp;10_000);
+    
+    // 4. User borrows against collateral
+    lending_pool.borrow(&amp;alice, &amp;5_000); // 5000 USDC
+    
+    // 5. Verify state
+    assert_eq!(lending_pool.collateral_balance(&amp;alice), 10_000);
+    assert_eq!(lending_pool.debt_balance(&amp;alice), 5_000);
+    assert_eq!(usdc.balance(&amp;alice), 5_000);
+    
+    // 6. Test liquidation scenario
+    // Simulate price drop
+    oracle.update_price(&amp;eth, &amp;900); // ETH price drops
+    lending_pool.liquidate(&amp;liquidator, &amp;alice, &amp;5_000);
+    
+    // 7. Verify liquidation outcomes
+    assert_eq!(lending_pool.collateral_balance(&amp;alice), 5_000); // Half collateral liquidated
+    assert_eq!(lending_pool.debt_balance(&amp;alice), 0); // Debt cleared
+}
+<span class="boring">}</span></code></pre></pre>
+<h3 id="checklist-4"><a class="header" href="#checklist-4">Checklist</a></h3>
+<ul>
+<li><input disabled="" type="checkbox"/>
+Cross-contract interaction tests</li>
+<li><input disabled="" type="checkbox"/>
+End-to-end workflow tests</li>
+<li><input disabled="" type="checkbox"/>
+Authorization chain tests (multi-hop auth)</li>
+<li><input disabled="" type="checkbox"/>
+Event emission verification across contracts</li>
+<li><input disabled="" type="checkbox"/>
+Upgrade and migration tests</li>
+<li><input disabled="" type="checkbox"/>
+Integration tests in <code>tests/integration/</code> directory</li>
+</ul>
+<hr />
+<h2 id="6-best-practices"><a class="header" href="#6-best-practices">6. Best Practices</a></h2>
+<h3 id="test-structure"><a class="header" href="#test-structure">Test Structure</a></h3>
+<ol>
+<li><strong>Unit tests</strong>: In <code>#[cfg(test)]</code> modules within each contract</li>
+<li><strong>Integration tests</strong>: In <code>tests/integration/</code> directory</li>
+<li><strong>Property tests</strong>: Using <code>proptest</code> for fuzzing</li>
+<li><strong>Security tests</strong>: Specific tests for security vulnerabilities</li>
+</ol>
+<h3 id="testing-tools"><a class="header" href="#testing-tools">Testing Tools</a></h3>
+<ul>
+<li><strong>cargo test</strong>: Run all tests</li>
+<li><strong>cargo tarpaulin</strong>: Measure code coverage</li>
+<li><strong>proptest</strong>: Property-based testing</li>
+<li><strong>cargo fuzz</strong>: Fuzz testing</li>
+<li><strong>UPDATE_EXPECT=true</strong>: Update snapshot tests</li>
+</ul>
+<h3 id="common-test-helpers"><a class="header" href="#common-test-helpers">Common Test Helpers</a></h3>
+<pre><pre class="playground"><code class="language-rust edition2021"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span>// Standard test environment setup
+fn create_test_env() -&gt; Env {
+    let env = Env::default();
+    env.set_default_info();
+    env.ledger().with_mut(|li| {
+        li.protocol_version = 23; // Match SDK version
+        li.timestamp = 1_000_000;
+        li.sequence_number = 100;
+    });
+    env
+}
+
+// Mock auth helper
+fn with_mocked_auths&lt;F&gt;(test_fn: F) 
+where
+    F: FnOnce(&amp;Env),
+{
+    let env = create_test_env();
+    env.mock_all_auths();
+    test_fn(&amp;env);
+}
+
+// Snapshot testing
+#[test]
+fn test_contract_snapshot() {
+    let env = create_test_env();
+    // ... contract operations
+    
+    // Compare against saved snapshot
+    assert_eq!(env.dump_state(), include_str!("../test_snapshots/test_name.json"));
+}
+<span class="boring">}</span></code></pre></pre>
+<h3 id="continuous-integration"><a class="header" href="#continuous-integration">Continuous Integration</a></h3>
+<ul>
+<li>Run tests on every PR and push</li>
+<li>Enforce minimum coverage thresholds</li>
+<li>Run security audits as part of CI</li>
+<li>Use snapshot testing to detect regressions</li>
+</ul>
+<hr />
+<h2 id="related-resources"><a class="header" href="#related-resources">Related Resources</a></h2>
+<ul>
+<li><a href="./testing-best-practices.html">Testing Best Practices</a></li>
+<li><a href="./security-best-practices.html">Security Best Practices</a></li>
+<li><a href="./common-pitfalls.html">Common Pitfalls</a></li>
+<li><a href="./defi-security-checklist.html">DeFi Security Checklist</a></li>
+</ul>
+<h2 id="examples-1"><a class="header" href="#examples-1">Examples</a></h2>
+<p>See the test suites in the examples directory for practical implementations:</p>
+<ul>
+<li><code>examples/basics/</code>: Unit test patterns</li>
+<li><code>tests/integration/</code>: Integration test patterns</li>
+<li><code>tests/fuzz/</code>: Fuzz testing examples</li>
+<li><code>tests/security/</code>: Security test patterns</li>
+</ul>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../docs/testing-best-practices.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <i class="fa fa-angle-left"></i>
+                            </a>
+
+                            <a rel="next prefetch" href="../docs/documentation-platform-evaluation.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <i class="fa fa-angle-right"></i>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../docs/testing-best-practices.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <i class="fa fa-angle-left"></i>
+                    </a>
+
+                    <a rel="next prefetch" href="../docs/documentation-platform-evaluation.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <i class="fa fa-angle-right"></i>
+                    </a>
+            </nav>
+
+        </div>
+
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../elasticlunr.min.js"></script>
+        <script src="../mark.min.js"></script>
+        <script src="../searcher.js"></script>
+
+        <script src="../clipboard.min.js"></script>
+        <script src="../highlight.js"></script>
+        <script src="../book.js"></script>
+
+        <!-- Custom JS scripts -->
+        <script src="../theme/analytics.js"></script>
+        <script src="../src/theme/language-selector.js"></script>
+
+
+    </div>
+    </body>
+</html>
